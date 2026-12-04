@@ -9,7 +9,7 @@ _input = (
     .strip("\n")
 )
 
-lines = line_by_line(_input)
+lines = line_by_line(_input, _cast=True)
 
 
 def find_most_common_and_multiply(li):
@@ -23,7 +23,9 @@ def find_most_common_and_multiply(li):
         lambda x, y: x * y,
         [
             int(item)
-            for item, _ in sorted(counter.items(), key=lambda item: item[1])[-3:]
+            for item, _ in sorted(counter.items(), key=lambda item: (item[1], item[0]))[
+                -3:
+            ]
         ],
     )
 
