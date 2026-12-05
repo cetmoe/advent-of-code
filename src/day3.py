@@ -10,9 +10,7 @@ for row, line in enumerate(lines):
 i = 0
 for x, y in coordiantes:
     search_space = 1
-    while (x > 0 + search_space and y > 0 + search_space) or (
-        x + search_space < len(lines) and y + search_space < len(lines)
-    ):
+    while x + search_space < len(lines) and y + search_space < len(lines):
         if (
             (x + search_space, y + search_space) in coordiantes
             and (x, y + search_space) in coordiantes
