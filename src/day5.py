@@ -3,7 +3,7 @@ from functools import reduce
 
 from common.import_input import _input, _input_test
 
-instruction_set = [instruction.strip("[]") for instruction in _input_test.split(" ")]
+instruction_set = [instruction.strip("[]") for instruction in _input.split(" ")]
 
 print(instruction_set)
 
@@ -20,11 +20,11 @@ def is_replacement(instruction: str) -> bool:
     return "->" in instruction
 
 
-def four_or_less_digits(value: int, start: int) -> int:
-    return value if len(str(value)) <= 4 else start
+def four_or_less_digits(value: int, start: int) -> tuple[int, bool]:
+    return (value, False) if len(str(value)) <= 4 else (start, True)
 
 
-def compute_instruction(start: int, instruction: str) -> int:
+def compute_instruction(start: int, instruction: str) -> tuple[int, bool]:
     if instruction.isnumeric():
         return four_or_less_digits(int(str(start) + instruction), start)
     if is_multiplication(instruction):
@@ -41,19 +41,21 @@ def compute_instruction(start: int, instruction: str) -> int:
         return four_or_less_digits(int(format(start, "o")), start)
     if instruction == "bksp":
         if len(str(start)) == 1:
-            return 0
+            return 0, False
         return four_or_less_digits(int(str(start)[:-1]), start)
 
 
-permutations = list(itertools.product(instruction_set, repeat=10))
+seen = {0}
+frontier = {0}
+while frontier:
+    next_frontier = set()
+    for value in frontier:
+        for instruction in instruction_set:
+            result, overflowed = compute_instruction(value, instruction)
+            if not overflowed and result not in seen:
+                next_frontier.add(result)
+    seen |= next_frontier
+    frontier = next_frontier
 
-values = []
-for instructions in permutations:
-    try:
-        output = reduce(lambda x, y: compute_instruction(x, y), instructions, 0)
-        values.append(output)
-        # print(instructions, output)
-    except Exception as e:
-        print(instructions, "Illegal permutation", e)
-
-print(sum(set(values)))
+print(len(seen))
+print(sum(seen))
