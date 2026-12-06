@@ -1,7 +1,7 @@
 from common.import_input import test_lines, lines
 
 # lines = test_lines
-
+lines = ["".join(lines)]
 total = 0
 for line in lines:
     pattern = [line[0]]
