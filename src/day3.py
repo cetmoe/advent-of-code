@@ -34,30 +34,24 @@ print(i)
 #     return corners
 
 
-def find_pairs(xy, xy_new):
-    length, height = xy_new[0] - xy[0], xy_new[1] - xy[1]
+def find_corners(x, y, dx, dy):
+    length, height = dx - x, dy - y
 
     return [
-        (xy_new[0], xy_new[1]),
-        (xy_new[0] - height, xy_new[1] + length),
-        (xy[0] - height, xy[1] + length),
+        (dx, dy),
+        (dx - height, dy + length),
+        (x - height, y + length),
     ]
 
 
 i = 0
-for xy in coordinates:
+for x, y in coordinates:
     candidates = [
-        (x_new, y_new)
-        for (x_new, y_new) in coordinates
-        if x_new >= xy[0] and y_new > xy[1]
+        (x_new, y_new) for (x_new, y_new) in coordinates if x_new >= x and y_new > y
     ]
-    candidate_pairs = reduce(
-        lambda x, y: int(x) + int(y),
-        [
-            all([pairs in coordinates for pairs in find_pairs(xy, xy_new)])
-            for xy_new in candidates
-        ],
-        0,
+    candidate_pairs = sum(
+        all([pairs in coordinates for pairs in find_corners(x, y, dx, dy)])
+        for dx, dy in candidates
     )
     i += candidate_pairs
 
