@@ -13,9 +13,10 @@ _input = (
 full_line = _input
 lines = line_by_line(_input, _cast=False)
 
-_input_test = (
-    (_script.parent.parent / "input" / f"{_script.stem}_test.txt")
-    .read_text()
-    .strip("\n")
-)
-test_lines = line_by_line(_input_test, _cast=False)
+if (_script.parent.parent / "input" / f"{_script.stem}_test.txt").exists():
+    _input_test = (
+        (_script.parent.parent / "input" / f"{_script.stem}_test.txt")
+        .read_text()
+        .strip("\n")
+    )
+    test_lines = line_by_line(_input_test, _cast=False)

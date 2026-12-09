@@ -1,12 +1,11 @@
-from pprint import pprint
-from collections import defaultdict
 import itertools
+from collections import defaultdict
 from functools import reduce
-
+from pprint import pprint
 
 from common.import_input import lines, test_lines
 
-# lines = test_lines
+lines = test_lines
 
 
 lights = defaultdict(set)
@@ -35,14 +34,43 @@ for line in lines:
 # print(lights.pop())
 
 
-def find_corners(lights: dict[str, set]):
+def find_corners(lights: dict[str, set]) -> set:
     corners = set()
     for light, connected_lights in lights.items():
         if len(corners) == 4:
             break
         if len(connected_lights) == 2:
             corners.add(light)
-    print(corners)
+    return corners
 
 
-find_corners(lights)
+def find_path_from_corner_to_corner(
+    start_light: str, corners: set[str], lights: dict[str, set]
+):
+    paths = lights[start_light]
+    seen = set()
+
+    for node in paths:
+        seen = paths - {node} | {start_light}
+        remaining_paths = lights[node]
+        iterations = 0
+        while len(remaining_paths) > 0:
+            iterations += 1
+            if iterations > 10:
+                break
+            for remaining_node in remaining_paths:
+                if remaining_node in corners:
+                    print(remaining_node)
+                    break
+                if not seen.isdisjoint(lights[remaining_node]):
+                    seen |= {remaining_node}
+                else:
+                    seen |= {remaining_node}
+                    remaining_paths = lights[remaining_node]
+            print(start_light, remaining_paths, seen, "\n")
+        seen = set()
+
+
+corners = find_corners(lights)
+start, end = sorted(corners)[:2]
+find_path_from_corner_to_corner(start, end, lights)
