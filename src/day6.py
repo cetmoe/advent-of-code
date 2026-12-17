@@ -25,9 +25,7 @@ def find_corners(lights: dict[str, set]) -> set:
     return corners
 
 
-def construct_matrix(
-    start_light: str, corner: set[str], lights: dict[str, set], x: int
-):
+def construct_matrix(start_light: str, lights: dict[str, set]):
     placed = set()
     grid = {}
     grid[(0, 0)] = start_light
